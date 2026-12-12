@@ -25,7 +25,7 @@
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { html, .gallery-track { scroll-behavior: auto !important; } *, *::before, *::after { transition: none !important; animation: none !important; } }
 body {
   font-family: 'Lato', system-ui, -apple-system, 'Segoe UI', sans-serif;
   font-weight: 400;
@@ -53,7 +53,7 @@ a { color: inherit; }
   color: #fff;
   transition: background-color 0.35s var(--ease), color 0.35s var(--ease), box-shadow 0.35s var(--ease), padding 0.35s var(--ease);
 }
-.site-header.is-solid { background: rgba(246, 243, 238, 0.94); color: var(--navy); box-shadow: 0 1px 0 var(--line); padding-block: 0.75rem; backdrop-filter: saturate(1.4) blur(8px); }
+.site-header.is-solid { background: rgba(246, 243, 238, 0.94); color: var(--navy); box-shadow: 0 1px 0 var(--line); padding-block: 0.75rem; -webkit-backdrop-filter: saturate(1.4) blur(8px); backdrop-filter: saturate(1.4) blur(8px); }
 .brand { font-weight: 900; font-size: 1.05rem; letter-spacing: 0.04em; text-decoration: none; }
 .nav { display: flex; gap: clamp(1rem, 3vw, 2.25rem); list-style: none; }
 .nav a { position: relative; text-decoration: none; font-size: 0.82rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; padding-block: 0.3rem; }
@@ -80,6 +80,7 @@ a { color: inherit; }
 /* ---------- Hero ---------- */
 .hero {
   position: relative;
+  min-height: 100vh;
   min-height: 100svh;
   display: flex; align-items: flex-end;
   color: #fff;
@@ -117,7 +118,7 @@ a { color: inherit; }
   animation: bob 2.4s ease-in-out infinite;
   width: 44px; height: 44px; border: 1px solid rgba(255, 255, 255, 0.6); border-radius: 50%;
   display: grid; place-items: center; color: #fff;
-  transition: background-color 0.3s var(--ease), transform 0.3s var(--ease);
+  transition: background-color 0.3s var(--ease);
 }
 .scroll-cue:hover { background: rgba(255, 255, 255, 0.14); }
 @keyframes bob { 0%, 100% { transform: translateY(-4px); } 50% { transform: translateY(4px); } }
@@ -142,7 +143,7 @@ a { color: inherit; }
   align-items: start;
   padding: clamp(3rem, 7vw, 6rem) 0;
   border-top: 1px solid var(--line);
-  scroll-margin-top: 4rem;
+  scroll-margin-top: 4.5rem;
 }
 .property:nth-child(even) { grid-template-columns: 5fr 7fr; }
 .property:nth-child(even) .gallery { order: 2; }
@@ -170,8 +171,9 @@ a { color: inherit; }
 .property > * { min-width: 0; }
 .gallery-ui { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 1rem; }
 .dots { display: flex; gap: 0.5rem; min-width: 0; }
-.dots button { flex: 0 1 28px; min-width: 10px; width: 28px; height: 3px; border: 0; background: var(--line); cursor: pointer; transition: background-color 0.3s var(--ease), width 0.3s var(--ease); }
-.dots button[aria-current="true"] { background: var(--navy); width: 44px; flex-basis: 44px; }
+/* 24px tall tap area, 3px visible bar */
+.dots button { --bar: var(--line); flex: 0 1 28px; min-width: 10px; width: 28px; height: 24px; border: 0; background: linear-gradient(var(--bar), var(--bar)) center / 100% 3px no-repeat; cursor: pointer; transition: width 0.3s var(--ease); }
+.dots button[aria-current="true"] { --bar: var(--navy); width: 44px; flex-basis: 44px; }
 .arrows { display: flex; flex: none; gap: 0.5rem; }
 .arrows button {
   width: 42px; height: 42px; border-radius: 50%;
@@ -185,9 +187,10 @@ a { color: inherit; }
 .gallery .gallery-note { position: absolute; top: 0.75rem; left: 0.75rem; padding: 0.3rem 0.6rem; border-radius: 3px; background: rgba(10, 30, 49, 0.72); color: #fff; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; line-height: 1.4; pointer-events: none; }
 
 /* Reveal */
-.reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.9s var(--ease), transform 0.9s var(--ease); }
-.reveal.is-in { opacity: 1; transform: none; }
-.no-js .reveal { opacity: 1; transform: none; }
+/* the children move, not the section itself, so menu jumps land exactly */
+.reveal > * { opacity: 0; transform: translateY(24px); transition: opacity 0.9s var(--ease), transform 0.9s var(--ease); }
+.reveal.is-in > * { opacity: 1; transform: none; }
+.no-js .reveal > * { opacity: 1; transform: none; }
 
 /* ---------- Footer + designer credit ---------- */
 .site-footer > .wave { color: var(--navy-deep); position: absolute; top: -27px; left: 0; margin: 0; }

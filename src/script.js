@@ -23,23 +23,28 @@
     };
     toggle.addEventListener('click', function () { setOpen(!header.classList.contains('is-open')); });
     document.querySelectorAll('#site-nav a').forEach(function (a) { a.addEventListener('click', function () { setOpen(false); }); });
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setOpen(false); });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && header.classList.contains('is-open')) { setOpen(false); toggle.focus(); }
+    });
+    // tap outside the open menu closes it
+    document.addEventListener('click', function (e) {
+      if (header.classList.contains('is-open') && !header.contains(e.target)) setOpen(false);
+    });
   }
 
-  // Active nav link: a house counts as "current" once its photo/heading
-  // (not the empty space above it) reaches the upper third of the screen
+  // Active nav link: a house becomes "current" once the divider line above it
+  // reaches the bottom of the header
   var links = Array.prototype.slice.call(document.querySelectorAll('.nav a[href^="#"]'));
   var targets = links.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); });
   if (links.length && targets.every(Boolean)) {
     var ticking = false;
     var update = function () {
       ticking = false;
-      var line = window.innerHeight * 0.33;
+      var line = header ? header.getBoundingClientRect().bottom + 24 : 90;
       var atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
       var active = -1;
       targets.forEach(function (el, i) {
-        var pad = parseFloat(getComputedStyle(el).paddingTop) || 0;
-        if (el.getBoundingClientRect().top + pad <= line) active = i;
+        if (el.getBoundingClientRect().top <= line) active = i;
       });
       if (atBottom && active > -1) active = targets.length - 1;
       links.forEach(function (a, i) {
