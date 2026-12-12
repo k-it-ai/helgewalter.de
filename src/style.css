@@ -90,7 +90,14 @@ a { color: inherit; }
   content: ''; position: absolute; inset: 0; z-index: -1;
   background: linear-gradient(180deg, rgba(10, 30, 49, 0.55) 0%, rgba(10, 30, 49, 0) 22%, rgba(10, 30, 49, 0) 40%, rgba(10, 30, 49, 0.88) 100%);
 }
-.hero-inner { width: 100%; max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter) clamp(3rem, 9vh, 6rem); }
+.hero-inner { width: 100%; max-width: var(--max); margin: 0 auto; padding: 5.5rem var(--gutter) clamp(6rem, 13vh, 8rem); }
+/* Phones held sideways: keep the name clear of the header */
+@media (orientation: landscape) and (max-height: 540px) {
+  .hero h1 { font-size: clamp(2.4rem, 14vh, 4.5rem); margin: 0.3rem 0 0.8rem; }
+  .hero-lead { font-size: 1rem; }
+  .hero-meta { margin-top: 1rem; }
+  .hero-inner { padding-bottom: 5.5rem; }
+}
 .hero .eyebrow { color: rgba(255, 255, 255, 0.85); }
 .hero h1 {
   font-weight: 900;
@@ -101,14 +108,16 @@ a { color: inherit; }
 }
 .hero-lead { max-width: 34rem; font-size: clamp(1.05rem, 1.6vw, 1.25rem); font-weight: 300; color: rgba(255, 255, 255, 0.92); }
 .hero h1, .hero-lead { text-shadow: 0 2px 24px rgba(10, 30, 49, 0.35); }
-.hero-meta { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 2.25rem; padding-top: 1.25rem; border-top: 1px solid rgba(255, 255, 255, 0.35); }
-.hero-meta .eyebrow { color: #fff; }
+.hero-meta { margin-top: 2.25rem; color: #fff; }
 .scroll-cue {
-  flex: none; width: 44px; height: 44px; border: 1px solid rgba(255, 255, 255, 0.6); border-radius: 50%;
+  position: absolute; left: 50%; bottom: calc(27px + clamp(1rem, 3vh, 1.75rem)); margin-left: -22px;
+  animation: bob 2.4s ease-in-out infinite;
+  width: 44px; height: 44px; border: 1px solid rgba(255, 255, 255, 0.6); border-radius: 50%;
   display: grid; place-items: center; color: #fff;
   transition: background-color 0.3s var(--ease), transform 0.3s var(--ease);
 }
-.scroll-cue:hover { background: rgba(255, 255, 255, 0.14); transform: translateY(3px); }
+.scroll-cue:hover { background: rgba(255, 255, 255, 0.14); }
+@keyframes bob { 0%, 100% { transform: translateY(-4px); } 50% { transform: translateY(4px); } }
 .scroll-cue svg { width: 16px; height: 16px; }
 
 /* ---------- Wave divider ---------- */
@@ -127,7 +136,7 @@ a { color: inherit; }
   display: grid;
   grid-template-columns: 7fr 5fr;
   gap: clamp(2rem, 5vw, 5rem);
-  align-items: center;
+  align-items: start;
   padding: clamp(3rem, 7vw, 6rem) 0;
   border-top: 1px solid var(--line);
   scroll-margin-top: 4rem;
