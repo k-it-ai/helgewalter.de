@@ -1,4 +1,4 @@
-// helgewalter.de — kleine Helfer, keine Bibliotheken
+// helgewalter.de — small helpers, no libraries
 
 (function () {
   // Year
@@ -10,7 +10,6 @@
   if (header && hero && 'IntersectionObserver' in window) {
     new IntersectionObserver(function (entries) {
       header.classList.toggle('is-solid', !entries[0].isIntersecting);
-      if (entries[0].isIntersecting) document.querySelectorAll('.nav a[aria-current]').forEach(function (a) { a.removeAttribute('aria-current'); });
     }, { rootMargin: '-64px 0px 0px 0px' }).observe(hero);
   }
 
@@ -27,22 +26,30 @@
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setOpen(false); });
   }
 
-  // Active nav link
-  var links = Array.prototype.slice.call(document.querySelectorAll('.nav a'));
-  if (links.length && 'IntersectionObserver' in window) {
-    var no = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (!e.isIntersecting) return;
-        links.forEach(function (a) {
-          if (a.getAttribute('href') === '#' + e.target.id) a.setAttribute('aria-current', 'true');
-          else a.removeAttribute('aria-current');
-        });
+  // Active nav link: a house counts as "current" once its photo/heading
+  // (not the empty space above it) reaches the upper third of the screen
+  var links = Array.prototype.slice.call(document.querySelectorAll('.nav a[href^="#"]'));
+  var targets = links.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); });
+  if (links.length && targets.every(Boolean)) {
+    var ticking = false;
+    var update = function () {
+      ticking = false;
+      var line = window.innerHeight * 0.33;
+      var atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+      var active = -1;
+      targets.forEach(function (el, i) {
+        var pad = parseFloat(getComputedStyle(el).paddingTop) || 0;
+        if (el.getBoundingClientRect().top + pad <= line) active = i;
       });
-    }, { rootMargin: '-45% 0px -50% 0px' });
-    links.forEach(function (a) {
-      var el = document.getElementById(a.getAttribute('href').slice(1));
-      if (el) no.observe(el);
-    });
+      if (atBottom && active > -1) active = targets.length - 1;
+      links.forEach(function (a, i) {
+        if (i === active) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+      });
+    };
+    var onScroll = function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    update();
   }
 
   // Reveal on scroll
