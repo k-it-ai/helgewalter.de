@@ -1,9 +1,9 @@
 /* helgewalter.de — hanseatisch, ruhig, maritim */
 
-@font-face { font-family: 'Lato'; font-weight: 300; font-display: swap; src: url('fonts/Lato-Light.ttf') format('truetype'); }
-@font-face { font-family: 'Lato'; font-weight: 400; font-display: swap; src: url('fonts/Lato-Regular.ttf') format('truetype'); }
-@font-face { font-family: 'Lato'; font-weight: 700; font-display: swap; src: url('fonts/Lato-Bold.ttf') format('truetype'); }
-@font-face { font-family: 'Lato'; font-weight: 900; font-display: swap; src: url('fonts/Lato-Black.ttf') format('truetype'); }
+@font-face { font-family: 'Lato'; font-weight: 300; font-display: swap; src: url('fonts/Lato-Light.woff2') format('woff2'); }
+@font-face { font-family: 'Lato'; font-weight: 400; font-display: swap; src: url('fonts/Lato-Regular.woff2') format('woff2'); }
+@font-face { font-family: 'Lato'; font-weight: 700; font-display: swap; src: url('fonts/Lato-Bold.woff2') format('woff2'); }
+@font-face { font-family: 'Lato'; font-weight: 900; font-display: swap; src: url('fonts/Lato-Black.woff2') format('woff2'); }
 
 :root {
   --navy: #0f2a44;        /* Hafenblau */
@@ -13,6 +13,7 @@
   --paper-2: #ece6dc;
   --brick: #b4472f;       /* Speicherstadt-Backstein */
   --patina: #5f9a8c;      /* Kupferdach Rathaus */
+  --patina-ink: #3f7568;  /* same hue, dark enough for small text */
   --muted: #5b6b79;
   --line: rgba(15, 42, 68, 0.14);
   --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
@@ -84,6 +85,7 @@ a { color: inherit; }
   color: #fff;
   overflow: hidden;
   isolation: isolate;
+  background: var(--navy-deep); /* shown until the photo loads */
 }
 .hero-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 60%; z-index: -2; }
 .hero::after {
@@ -152,7 +154,7 @@ a { color: inherit; }
 .property-num { display: flex; align-items: center; gap: 0.9rem; color: var(--brick); }
 .property-num::after { content: ''; width: 2.5rem; height: 2px; background: currentColor; }
 .property h2 { font-weight: 900; font-size: clamp(2rem, 4.2vw, 3.25rem); line-height: 1.05; letter-spacing: -0.01em; color: var(--navy); margin: 0.9rem 0 0.35rem; }
-.property .district { color: var(--patina); margin-bottom: 1.6rem; }
+.property .district { color: var(--patina-ink); margin-bottom: 1.6rem; }
 .property p { color: var(--muted); font-size: 1rem; }
 .property p + p { margin-top: 1rem; }
 
@@ -240,5 +242,5 @@ main + .site-footer { margin-top: clamp(3rem, 7vw, 5rem); }
 .imprint p + p { margin-top: 1rem; }
 .imprint a { color: var(--navy); text-decoration-color: var(--brick); text-underline-offset: 3px; }
 .imprint-card { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.5rem 3rem; padding: 2rem 0; border-block: 1px solid var(--line); }
-.imprint-card span { display: block; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--patina); margin-bottom: 0.3rem; }
+.imprint-card span { display: block; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--patina-ink); margin-bottom: 0.3rem; }
 .imprint-card p, .imprint-card address { color: var(--ink); }
