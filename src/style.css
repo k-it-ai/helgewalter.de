@@ -58,7 +58,23 @@ a { color: inherit; }
 .nav a { position: relative; text-decoration: none; font-size: 0.82rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; padding-block: 0.3rem; }
 .nav a::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--brick); transform: scaleX(0); transform-origin: left; transition: transform 0.3s var(--ease); }
 .nav a:hover::after, .nav a[aria-current="true"]::after { transform: scaleX(1); }
-@media (max-width: 760px) { .nav { display: none; } }
+.menu-toggle { display: none; }
+@media (max-width: 760px) {
+  .menu-toggle {
+    display: grid; place-content: center; gap: 6px;
+    width: 44px; height: 44px; margin-right: -10px;
+    background: none; border: 0; color: inherit; cursor: pointer;
+  }
+  .menu-toggle span { display: block; width: 22px; height: 2px; background: currentColor; transition: transform 0.3s var(--ease); }
+  .menu-toggle[aria-expanded="true"] span:first-child { transform: translateY(4px) rotate(45deg); }
+  .menu-toggle[aria-expanded="true"] span:last-child { transform: translateY(-4px) rotate(-45deg); }
+  .site-header nav { position: absolute; top: 100%; left: 0; right: 0; background: var(--paper); color: var(--navy); box-shadow: 0 12px 24px rgba(15, 42, 68, 0.12); visibility: hidden; opacity: 0; transform: translateY(-8px); transition: opacity 0.25s var(--ease), transform 0.25s var(--ease), visibility 0.25s; }
+  .site-header.is-open nav { visibility: visible; opacity: 1; transform: none; }
+  .site-header.is-open { background: var(--paper); color: var(--navy); }
+  .nav { flex-direction: column; gap: 0; padding: 0.5rem var(--gutter) 1.25rem; }
+  .nav a { display: block; padding: 0.85rem 0; border-bottom: 1px solid var(--line); }
+  .nav a::after { display: none; }
+}
 
 /* ---------- Hero ---------- */
 .hero {
@@ -72,9 +88,16 @@ a { color: inherit; }
 .hero-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 60%; z-index: -2; }
 .hero::after {
   content: ''; position: absolute; inset: 0; z-index: -1;
-  background: linear-gradient(180deg, rgba(10, 30, 49, 0.45) 0%, rgba(10, 30, 49, 0) 28%, rgba(10, 30, 49, 0) 45%, rgba(10, 30, 49, 0.82) 100%);
+  background: linear-gradient(180deg, rgba(10, 30, 49, 0.55) 0%, rgba(10, 30, 49, 0) 22%, rgba(10, 30, 49, 0) 40%, rgba(10, 30, 49, 0.88) 100%);
 }
-.hero-inner { width: 100%; max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter) clamp(3rem, 9vh, 6rem); }
+.hero-inner { width: 100%; max-width: var(--max); margin: 0 auto; padding: 5.5rem var(--gutter) clamp(6rem, 13vh, 8rem); }
+/* Phones held sideways: keep the name clear of the header */
+@media (orientation: landscape) and (max-height: 540px) {
+  .hero h1 { font-size: clamp(2.4rem, 14vh, 4.5rem); margin: 0.3rem 0 0.8rem; }
+  .hero-lead { font-size: 1rem; }
+  .hero-meta { margin-top: 1rem; }
+  .hero-inner { padding-bottom: 5.5rem; }
+}
 .hero .eyebrow { color: rgba(255, 255, 255, 0.85); }
 .hero h1 {
   font-weight: 900;
@@ -84,18 +107,18 @@ a { color: inherit; }
   margin: 0.6rem 0 1.4rem;
 }
 .hero-lead { max-width: 34rem; font-size: clamp(1.05rem, 1.6vw, 1.25rem); font-weight: 300; color: rgba(255, 255, 255, 0.92); }
-.hero-meta { display: flex; flex-wrap: wrap; gap: 0.6rem 1.75rem; margin-top: 2.25rem; padding-top: 1.25rem; border-top: 1px solid rgba(255, 255, 255, 0.28); }
-.hero-meta a { text-decoration: none; }
-.hero-meta a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.hero h1, .hero-lead { text-shadow: 0 2px 24px rgba(10, 30, 49, 0.35); }
+.hero-meta { margin-top: 2.25rem; color: #fff; }
 .scroll-cue {
-  position: absolute; right: var(--gutter); bottom: clamp(3rem, 9vh, 6rem);
+  position: absolute; left: 50%; bottom: calc(27px + clamp(1rem, 3vh, 1.75rem)); margin-left: -22px;
+  animation: bob 2.4s ease-in-out infinite;
   width: 44px; height: 44px; border: 1px solid rgba(255, 255, 255, 0.6); border-radius: 50%;
   display: grid; place-items: center; color: #fff;
   transition: background-color 0.3s var(--ease), transform 0.3s var(--ease);
 }
-.scroll-cue:hover { background: rgba(255, 255, 255, 0.14); transform: translateY(3px); }
+.scroll-cue:hover { background: rgba(255, 255, 255, 0.14); }
+@keyframes bob { 0%, 100% { transform: translateY(-4px); } 50% { transform: translateY(4px); } }
 .scroll-cue svg { width: 16px; height: 16px; }
-@media (max-width: 760px) { .scroll-cue { display: none; } }
 
 /* ---------- Wave divider ---------- */
 .wave { display: block; width: 100%; height: 28px; color: var(--paper); margin-top: -27px; position: relative; z-index: 1; }
@@ -113,7 +136,7 @@ a { color: inherit; }
   display: grid;
   grid-template-columns: 7fr 5fr;
   gap: clamp(2rem, 5vw, 5rem);
-  align-items: center;
+  align-items: start;
   padding: clamp(3rem, 7vw, 6rem) 0;
   border-top: 1px solid var(--line);
   scroll-margin-top: 4rem;
@@ -154,6 +177,7 @@ a { color: inherit; }
 }
 .arrows button:hover { background: var(--navy); border-color: var(--navy); color: #fff; }
 .arrows svg { width: 16px; height: 16px; }
+.gallery-note { margin-top: 0.6rem; font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
 
 /* Reveal */
 .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.9s var(--ease), transform 0.9s var(--ease); }
@@ -173,6 +197,8 @@ a { color: inherit; }
 @media (max-width: 760px) { .contact-inner { grid-template-columns: 1fr; } }
 
 /* ---------- Footer + designer credit ---------- */
+.site-footer > .wave { color: var(--navy-deep); position: absolute; top: -27px; left: 0; margin: 0; }
+main + .site-footer, .properties + .site-footer { margin-top: clamp(3rem, 7vw, 5rem); }
 .site-footer { position: relative; background: var(--navy-deep); color: rgba(255, 255, 255, 0.75); font-size: 0.8rem; letter-spacing: 0.08em; }
 .footer-inner { max-width: var(--max); margin: 0 auto; padding: 2.25rem var(--gutter) calc(2.25rem + var(--safe-b)); padding-right: calc(var(--gutter) + 3rem); display: flex; flex-wrap: wrap; gap: 0.75rem 2rem; justify-content: space-between; align-items: center; }
 .footer-inner nav { display: flex; gap: 1.5rem; }

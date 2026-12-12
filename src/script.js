@@ -14,6 +14,19 @@
     }, { rootMargin: '-64px 0px 0px 0px' }).observe(hero);
   }
 
+  // Mobile menu
+  var toggle = document.querySelector('.menu-toggle');
+  if (toggle && header) {
+    var setOpen = function (open) {
+      header.classList.toggle('is-open', open);
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.setAttribute('aria-label', open ? 'Menü schließen' : 'Menü öffnen');
+    };
+    toggle.addEventListener('click', function () { setOpen(!header.classList.contains('is-open')); });
+    document.querySelectorAll('#site-nav a').forEach(function (a) { a.addEventListener('click', function () { setOpen(false); }); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setOpen(false); });
+  }
+
   // Active nav link
   var links = Array.prototype.slice.call(document.querySelectorAll('.nav a'));
   if (links.length && 'IntersectionObserver' in window) {
