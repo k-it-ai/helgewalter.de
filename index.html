@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Helge Walter · Häuser in Hamburg</title>
-  <meta name="description" content="Helge Walter – Palmaille 82 in Hamburg-Altona sowie Hammer Deich 70 und Hammer Deich 60 in Hamburg-Hammerbrook.">
+  <meta name="description" content="Helge Walter – Palmaille 82 in Hamburg-Altona sowie Hammer Deich 60 und 70 an der Grenze von Hammerbrook und Hamm.">
   <meta name="theme-color" content="#0f2a44">
   <link rel="preload" href="src/images/hero.jpg" as="image">
   <link rel="stylesheet" href="src/style.css">
@@ -14,7 +14,10 @@
 
   <header class="site-header" id="top">
     <a class="brand" href="#top">Helge Walter</a>
-    <nav aria-label="Häuser">
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menü öffnen">
+      <span></span><span></span>
+    </button>
+    <nav aria-label="Häuser" id="site-nav">
       <ul class="nav">
         <li><a href="#palmaille-82">Palmaille 82</a></li>
         <li><a href="#hammer-deich-70">Hammer Deich 70</a></li>
@@ -28,25 +31,22 @@
     <section class="hero" aria-label="Einleitung">
       <img class="hero-img" src="src/images/hero.jpg" alt="Speicherstadt Hamburg am Abend, Blick über das Fleet zum Wasserschloss" fetchpriority="high">
       <div class="hero-inner">
-        <p class="eyebrow">Hamburg · 53°33′ N · 10°00′ E</p>
         <h1>Helge<br>Walter</h1>
-        <p class="hero-lead">Häuser mit Geschichte – in Altona an der Elbe und zwischen den Kanälen von Hammerbrook.</p>
-        <div class="hero-meta eyebrow">
-          <a href="#palmaille-82">Palmaille 82</a>
-          <a href="#hammer-deich-70">Hammer Deich 70</a>
-          <a href="#hammer-deich-60">Hammer Deich 60</a>
+        <p class="hero-lead">Häuser mit Geschichte – an der Palmaille in Altona und am Hammer Deich in Hamburg-Mitte.</p>
+        <div class="hero-meta">
+          <p class="eyebrow">Hamburg · 53°33′ N · 10°00′ E</p>
+          <a class="scroll-cue" href="#haeuser" aria-label="Zu den Häusern">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M8 2v12M3 9l5 5 5-5"/></svg>
+          </a>
         </div>
       </div>
-      <a class="scroll-cue" href="#haeuser" aria-label="Zu den Häusern">
-        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M8 2v12M3 9l5 5 5-5"/></svg>
-      </a>
     </section>
 
     <svg class="wave" viewBox="0 0 1440 28" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0 14C120 4 240 4 360 14s240 10 360 0 240-10 360 0 240 10 360 0v14H0z"/></svg>
 
     <section class="intro" id="haeuser">
       <p class="eyebrow">Drei Häuser</p>
-      <p>Von der <strong>Palmaille</strong>, einer der ältesten Straßen Altonas, bis zum <strong>Hammer Deich</strong> im früheren Industrie&shy;quartier Hammerbrook.</p>
+      <p>Von der <strong>Palmaille</strong>, einer der ältesten Straßen Altonas, bis zum <strong>Hammer Deich</strong> in der Elbmarsch, wo Hammerbrook und Hamm aneinander&shy;grenzen.</p>
     </section>
 
     <div class="properties">
@@ -63,8 +63,8 @@
           <p class="eyebrow property-num">01</p>
           <h2>Palmaille 82</h2>
           <p class="eyebrow district">Hamburg-Altona</p>
-          <p>Die Palmaille in Hamburg-Altona gehört zu den ältesten Straßen der Stadt und wurde 1638 im Dreißigjährigen Krieg angelegt. Ursprünglich diente sie als Spielbahn für das Ballspiel Palla a maglio, bevor sie nach Kriegs- und Stadtveränderungen in den Besitz des Kaufmanns Hinrich van der Smissen überging.</p>
-          <p>Seit dem Ende des 18. Jahrhunderts entwickelte sie sich zu einer prächtigen Allee mit repräsentativen Gebäuden; der Komponist Carl Reinecke und der Dichter Detlev von Liliencron lebten hier. Nach schweren Schäden im Zweiten Weltkrieg wieder aufgebaut, verbindet die Palmaille heute Wohnen und Arbeiten mit kulturellen und historischen Sehenswürdigkeiten.</p>
+          <p>Die Palmaille gehört zu den ältesten Straßen Altonas. Angelegt wurde sie 1638, mitten im Dreißigjährigen Krieg, als Bahn für das Ballspiel Palla a maglio – daher ihr Name.</p>
+          <p>Ab dem Ende des 18. Jahrhunderts wurde sie zur Prachtstraße: Kaufmannsfamilien bauten hier klassizistische Häuser, viele nach Entwürfen des dänischen Baumeisters Christian Frederik Hansen. Der Komponist Carl Reinecke wurde 1824 in der Palmaille geboren, der Dichter Detlev von Liliencron wohnte hier in den 1890er Jahren. Im Zweiten Weltkrieg wurde die Straße schwer beschädigt; viele Häuser wurden wieder aufgebaut, mehrere stehen heute unter Denkmalschutz.</p>
         </div>
       </article>
 
@@ -80,28 +80,29 @@
         <div>
           <p class="eyebrow property-num">02</p>
           <h2>Hammer Deich 70</h2>
-          <p class="eyebrow district">Hamburg-Hammerbrook</p>
-          <p>Hammerbrook, ein Stadtteil im Bezirk Hamburg-Mitte, ist ein beeindruckendes Beispiel für industrielle Entwicklung und Transformation. Das ehemalige Marschland wurde nach 1842 zu einem dicht besiedelten Industriestandort, erlebte nach schwerer Zerstörung im Zweiten Weltkrieg eine Wiedergeburt und wurde in den 1980er Jahren als City Süd zu einem wichtigen Bürostandort.</p>
-          <p>Die Lage zwischen Eisenbahnlinien und Wasserstraßen förderte den Aufschwung: Nach dem Hamburger Brand von 1842 wurden Kanäle und Straßen planmäßig angelegt, und die Bevölkerung wuchs von 10.000 im Jahr 1867 auf über 60.000 im Jahr 1910 – begünstigt durch die Nähe zum Hafen.</p>
+          <p class="eyebrow district">Hammerbrook · Hamm</p>
+          <p>Der Hammer Deich liegt dort, wo Hammerbrook und Hamm aneinandergrenzen – im tief gelegenen Marschland der Elbe. Schon im 18. Jahrhundert war die Straße bekannt: Der Pädagoge Joachim Heinrich Campe betrieb hier eine Schule und schrieb am Hammer Deich seinen Jugendroman „Robinson der Jüngere“.</p>
+          <p>Nach dem Großen Brand von 1842 wurde der Hammerbrook entwässert, mit Kanälen durchzogen und aufgeschüttet. Es entstand ein dichtes Wohn- und Gewerbequartier nahe dem Hafen: Lebten 1867 rund 10.000 Menschen im damaligen Hammerbrook, waren es 1910 über 60.000.</p>
         </div>
       </article>
 
       <article class="property reveal" id="hammer-deich-60">
         <div class="gallery" data-gallery>
           <div class="gallery-track" tabindex="0" aria-label="Bilder Hammer Deich 60">
-            <img src="src/images/Hammer_Deich_60/1.jpeg" alt="Hamburg, Stadtansicht" loading="lazy">
-            <img src="src/images/Hammer_Deich_60/2.jpeg" alt="Hamburg, Stadtansicht" loading="lazy">
-            <img src="src/images/Hammer_Deich_60/3.jpeg" alt="Hamburg, Stadtansicht" loading="lazy">
-            <img src="src/images/Hammer_Deich_60/4.jpeg" alt="Hamburg, Stadtansicht" loading="lazy">
-            <img src="src/images/Hammer_Deich_60/5.jpeg" alt="Hamburg, Stadtansicht" loading="lazy">
+            <img src="src/images/Hammer_Deich_60/1.jpeg" alt="Symbolbild: Turm des Hamburger Rathauses" loading="lazy">
+            <img src="src/images/Hammer_Deich_60/2.jpeg" alt="Symbolbild: Backsteinfassade mit Haustür" loading="lazy">
+            <img src="src/images/Hammer_Deich_60/3.jpeg" alt="Symbolbild: moderne Metallfassade" loading="lazy">
+            <img src="src/images/Hammer_Deich_60/4.jpeg" alt="Symbolbild: Eckgebäude mit Turmhaube" loading="lazy">
+            <img src="src/images/Hammer_Deich_60/5.jpeg" alt="Symbolbild: Kuppelbau" loading="lazy">
           </div>
+          <p class="gallery-note">Symbolbilder</p>
         </div>
         <div>
           <p class="eyebrow property-num">03</p>
           <h2>Hammer Deich 60</h2>
-          <p class="eyebrow district">Hamburg-Hammerbrook</p>
-          <p>Der Zweite Weltkrieg hinterließ in Hammerbrook tiefe Narben. Nach der nahezu vollständigen Zerstörung wurde das Gebiet lange als gewerbliche Reservefläche und Hafenerweiterungsgebiet genutzt; die Hochbahn-Strecke wurde nicht wieder aufgebaut, mehrere Kanäle mit Trümmerschutt verfüllt.</p>
-          <p>In den 1980er Jahren begann eine neue Phase: Hammerbrook wurde als Bürostandort City Süd erschlossen, die S-Bahn nach Harburg band das Quartier an. Heute beleben neue Wohnungen den Stadtteil, der erneut ein wichtiger Teil des wirtschaftlichen Lebens in Hamburg ist.</p>
+          <p class="eyebrow district">Hammerbrook · Hamm</p>
+          <p>Im Juli 1943 zerstörte der Feuersturm der „Operation Gomorrha“ Hammerbrook und Hamm nahezu vollständig. Die Hochbahn-Strecke nach Rothenburgsort wurde nicht wieder aufgebaut, mehrere Kanäle wurden mit Trümmerschutt verfüllt – der Nordkanal etwa ist heute die Nordkanalstraße.</p>
+          <p>Lange blieb das Gebiet gewerbliche Reservefläche. Erst mit der S-Bahn nach Harburg Anfang der 1980er Jahre kam der Aufschwung: Rund um Hammerbrook entstand das Geschäftsviertel City Süd, und heute kommen auch neue Wohnungen hinzu.</p>
         </div>
       </article>
 
@@ -112,7 +113,7 @@
       <div class="contact-inner">
         <div>
           <p class="eyebrow">Kontakt</p>
-          <h2>Moin –<br>schreiben Sie uns.</h2>
+          <h2>Moin –<br>melden Sie sich.</h2>
         </div>
         <ul class="contact-list">
           <li><span>E-Mail</span><a href="mailto:kontakt@helgewalter.de">kontakt@helgewalter.de</a></li>
@@ -126,7 +127,7 @@
   <footer class="site-footer has-credit">
     <div class="footer-inner">
       <span>© <span data-year>2026</span> Helge Walter · Hamburg</span>
-      <nav aria-label="Rechtliches"><a href="impressum.html">Impressum</a></nav>
+      <nav aria-label="Rechtliches"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></nav>
     </div>
     <!-- Webdesign-Credit: Desktop vertikal am rechten Rand, Smartphone eigene Zeile -->
     <div class="credit credit--v">
