@@ -1,4 +1,4 @@
-// helgewalter.de — kleine Helfer, keine Bibliotheken
+// helgewalter.de — small helpers, no libraries
 
 (function () {
   // Year

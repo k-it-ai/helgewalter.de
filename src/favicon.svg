@@ -1,8 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-<style>.lt{display:none}@media (prefers-color-scheme: light){.dk{display:none}.lt{display:inline}}</style>
 <defs><clipPath id="r"><rect width="64" height="64" rx="14"/></clipPath></defs>
 <rect width="64" height="64" rx="14" fill="#0f2a44"/>
 <path fill="#fff" d="M42.81 39H37.03V28.53H26.97V39H21.19V14.23H26.97V24.58H37.03V14.23H42.81Z"/>
-<path class="dk" clip-path="url(#r)" fill="#f6f3ee" d="M0 49C10.7 45 21.3 45 32 49S53.3 53 64 49V64H0Z"/>
-<path class="lt" d="M12 50C18.7 46.5 25.3 46.5 32 50S45.3 53.5 52 50" fill="none" stroke="#5f9a8c" stroke-width="4" stroke-linecap="round"/>
+<path clip-path="url(#r)" fill="#f6f3ee" d="M0 49C10.7 45 21.3 45 32 49S53.3 53 64 49V64H0Z"/>
 </svg>
