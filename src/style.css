@@ -53,6 +53,8 @@ a { color: inherit; }
   color: #fff;
   transition: background-color 0.35s var(--ease), color 0.35s var(--ease), box-shadow 0.35s var(--ease), padding 0.35s var(--ease);
 }
+/* faint shade over the photo, so the white logo and menu always have a dark backdrop */
+.site-header:not(.is-solid) { background: linear-gradient(180deg, rgba(10, 30, 49, 0.35), rgba(10, 30, 49, 0)); }
 .site-header.is-solid { background: rgba(246, 243, 238, 0.94); color: var(--navy); box-shadow: 0 1px 0 var(--line); padding-block: 0.75rem; -webkit-backdrop-filter: saturate(1.4) blur(8px); backdrop-filter: saturate(1.4) blur(8px); }
 .brand { font-weight: 900; font-size: 1.05rem; letter-spacing: 0.04em; text-decoration: none; }
 .nav { display: flex; gap: clamp(1rem, 3vw, 2.25rem); list-style: none; }
