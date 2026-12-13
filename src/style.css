@@ -145,10 +145,12 @@ a { color: inherit; }
   align-items: start;
   padding: clamp(3rem, 7vw, 6rem) 0;
   border-top: 1px solid var(--line);
-  scroll-margin-top: 4.5rem;
+  /* menu jumps tuck the divider just behind the header, so no double line */
+  scroll-margin-top: 3rem;
 }
 .property:nth-child(even) { grid-template-columns: 5fr 7fr; }
 .property:nth-child(even) .gallery { order: 2; }
+@media (max-width: 760px) { .property { scroll-margin-top: 3.75rem; } }
 @media (max-width: 860px) {
   .property, .property:nth-child(even) { grid-template-columns: 1fr; }
   .property:nth-child(even) .gallery { order: 0; }
